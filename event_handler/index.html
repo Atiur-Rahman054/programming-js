@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event handler</title>
+    <style>
+        .comment {
+            background-color: blanchedalmond;
+            border: 2px solid blueviolet;
+            border-radius: 10px;
+            margin: 10px;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1 id='user-info'>No user</h1>
+    <button id='btn-user-info'>Log in</button>
+
+    <p id="user-name">No Name</p>
+    <input type="text" placeholder="Your name" id="input-name">
+    <button id="btn-update">update</button>
+
+
+    <section id="comment-container">
+        <h1>My Awesome commentbox.</h1>
+        <h2>All comments here.</h2>
+        <p class="comment">Lorem ipsum dolor sit amet consectetur adipisicing elit. Tempora dignissimos a architecto
+            nesciunt provident? Ipsam deleniti voluptatum vitae sequi dolores.</p>
+        <p class="comment">Omnis cupiditate laboriosam odio adipisci, pariatur perferendis! Repudiandae nisi quos
+            quisquam accusamus. Tenetur neque exercitationem eaque esse reprehenderit necessitatibus temporibus!</p>
+    </section>
+    <textarea name="" cols="45" rows="8" id="commentBox"></textarea><br>
+    <button id="btn-add-comment">Comment</button>
+
+    <script>
+        //add even listener to the button
+        document.getElementById('btn-add-comment')
+            .addEventListener('click', function () { 
+                //new comment receive
+                const commentBoxEl = document.getElementById('commentBox');
+                const newComment = commentBoxEl.value;
+                //create new element and set the new comment as innerText
+                const newElement = document.createElement('p');
+                newElement.classList.add('comment');
+                newElement.innerText = newComment;
+                //find the perent and set the new element as a child to the perent
+                const commentContainer = document.getElementById('comment-container');
+                commentContainer.appendChild(newElement);
+                //reset the commentbox after submit the comment
+                commentBoxEl.value = '';
+            })
+
+    </script>
+
+    <script src="event.js"></script>
+</body>
+
+</html>
